@@ -1,50 +1,81 @@
 # Contributing to mailer
 
-First of all, thank you for considering contributing to `mailer`! We appreciate your time and effort.
+First of all, thank you for considering contributing to `mailer`! We appreciate your help in maintaining this community
+project.
 
-## Community Guidelines
+## Community & Conduct
 
-This project is open to everyone. We want to maintain a welcoming and safe environment for all contributors.
+This project is now a community-maintained effort. We expect all interactions—whether in Issues, Pull Requests, or
+Discussions—to be **friendly, respectful, and constructive.**
 
-**Important:** We expect all interactions to be friendly, respectful, and constructive. This applies to everything from pull requests to bug reports and comments. Please see our [Code of Conduct](CODE_OF_CONDUCT.md) for more details.
+Please review our [Code of Conduct](https://www.google.com/search?q=CODE_OF_CONDUCT.md) before participating.
 
-## Found a Bug?
+## Reporting Issues
 
-If you find a bug in the source code or a mistake in the documentation, you can help us by [submitting an issue](https://github.com/kaisellgren/mailer/issues).
+If you find a bug or have a feature request, please [submit an issue](https://www.google.com/search?q=https://github.com/dart-mailer/mailer/issues).
 
-**When reporting a bug, please be friendly!** We are all humans trying to do our best.
-Please include:
-*   A clear and descriptive title.
-*   A description of the problem.
-*   Steps to reproduce the issue (code snippets are great!).
-*   The version of `mailer` you are using.
-*   Any relevant error messages or logs.
+When reporting a bug, please include:
 
-## Contributing Code
+* **A clear description** of what you expected vs. what happened.
+* **Reproducible code:** A small, standalone Dart snippet is the best way to get a quick fix.
+* **Environment details:** Your Dart SDK version and `mailer` version.
 
-We welcome pull requests!
+---
 
-1.  **Fork** the repository on GitHub.
-2.  **Clone** your fork locally.
-3.  Create a **new branch** for your feature or bug fix.
-4.  Make your changes.
-5.  **Run tests** to ensure you haven't broken anything.
-6.  Commit your changes with clear commit messages.
-7.  Push your branch to your fork.
-8.  Submit a **Pull Request** to the main repository.
+## The Development Process
 
-## Coding Style
+### 1. Local Setup
 
-*   We follow the standard [Dart Style Guide](https://dart.dev/guides/language/effective-dart/style).
-*   Please run `dart format .` before committing your changes.
-*   Ensure your code is well-documented with comments where necessary.
-
-## Running Tests
-
-Please make sure all tests pass before submitting your PR.
-
+1. **Fork** and **Clone** the repository.
+2. Install dependencies:
 ```bash
-dart test
+dart pub get
+
 ```
 
-Thank you for your contribution!
+### 2. Coding Standards
+
+We enforce strict styling to keep the codebase clean:
+
+* **Formatting:** We use the default Dart formatter. Run `dart format .` before committing.
+* **Analysis:** We use `dart analyze --fatal-infos`. Ensure your code produces no warnings or hints.
+
+### 3. Verification (Pre-flight Checks)
+
+Our GitHub Actions will run these checks on every PR. You can run them locally to save time:
+
+```bash
+# 1. Check formatting
+dart format --output=none --set-exit-if-changed .
+
+# 2. Static analysis
+dart analyze --fatal-infos
+
+# 3. Run all tests
+dart test
+
+# 4. Verify package integrity
+dart pub publish --dry-run
+
+```
+
+### 4. Submitting a Pull Request
+
+* Create a feature branch for your work.
+* If your change affects the API or fix a bug, **update the `CHANGELOG.md**` and **bump the version** in `pubspec.yaml` following [Semantic Versioning](https://semver.org/).
+* Submit your PR against the `master` branch.
+
+---
+
+## Release Process (for Maintainers)
+
+`mailer` uses automated publishing via GitHub Actions and OIDC.
+
+1. Once a PR is merged into `master`, a maintainer creates a new Git tag (e.g., `v7.1.0`).
+2. Pushing the tag triggers the `Publish` workflow.
+3. A maintainer must manually approve the deployment in the **GitHub Actions** tab.
+4. Once approved, the package is automatically uploaded to `pub.dev`.
+
+---
+
+Thank you for helping make `mailer` the best email library for Dart!
